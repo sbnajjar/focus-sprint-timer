@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Sprint</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Sprint</h1>
+      <div class="mode-switch" id="modeSwitch">
+        <button class="mode-btn active" data-mode="work">Focus</button>
+        <button class="mode-btn" data-mode="short">Short Break</button>
+        <button class="mode-btn" data-mode="long">Long Break</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="timer-card">
+        <svg class="ring" viewBox="0 0 240 240">
+          <circle class="ring-bg" cx="120" cy="120" r="108"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="108"></circle>
+        </svg>
+        <div class="timer-center">
+          <div class="time" id="timeDisplay">25:00</div>
+          <div class="current-task" id="currentTaskLabel">No task selected</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="control-btn secondary" id="resetBtn" title="Reset">↺</button>
+        <button class="control-btn primary" id="startBtn">Start</button>
+        <button class="control-btn secondary" id="skipBtn" title="Skip">⏭</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="sessionsToday">0</div>
+          <div class="stat-label">Sessions today</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="currentStreak">0</div>
+          <div class="stat-label">Day streak</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="focusMinutes">0</div>
+          <div class="stat-label">Focus minutes</div>
+        </div>
+      </div>
+
+      <section class="tasks">
+        <div class="tasks-header">
+          <h2>Tasks</h2>
+        </div>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off">
+          <button type="submit">Add</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
